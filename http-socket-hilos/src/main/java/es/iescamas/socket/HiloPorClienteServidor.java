@@ -99,6 +99,21 @@ public class HiloPorClienteServidor implements Runnable {
 
             long time = System.currentTimeMillis();
             String fecha = new SimpleDateFormat("dd/MM/yy HH:mm:ss").format(new Date(time));
+            
+            
+            //modificacion nombre 
+            
+            String mensajeSaludo = "Servidor OK"; 
+            if (path.startsWith("/nombre/")) {
+                // lo que hay después de "/nombre/"
+                String nombreExtraido = path.substring(8);
+                
+                
+                if (!nombreExtraido.isEmpty()) {
+                    mensajeSaludo = "Hola " + nombreExtraido;
+                }
+            }
+            
 
             String body = "<html>"
                     + "<head>"
@@ -107,6 +122,7 @@ public class HiloPorClienteServidor implements Runnable {
                     + "</head>"
                     + "<body style='background-color: coral;'>"
                     + "<h3 style='color:blue;'>Servidor OK</h3>"
+                    + "<h1 style='color:blue;'>" + mensajeSaludo + "</h1>"
                     + "<p>Path: " + path + "</p>"
                     + "<p>Server: " + fecha + "</p>"
                     + "<p>Hilo: " + Thread.currentThread().getName() + "</p>"
