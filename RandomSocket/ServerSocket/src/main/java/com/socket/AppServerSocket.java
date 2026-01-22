@@ -50,6 +50,7 @@ public class AppServerSocket
     			salida.println(datoEnv);
     		}
     		
+    		
     	}catch(IOException e) {
     		System.err.println("Problemas en el socket");
     		e.printStackTrace();
@@ -64,7 +65,9 @@ public class AppServerSocket
 		
 			System.out.println("IP:" + clientIP + ", HostName: "+ hostName);
 	}
+	private static int intentos=0;
 	private static String checkNumero(String datoRec) {
+		intentos++;
 		try {
 			int numero = Integer.parseInt(datoRec);
 			
@@ -74,7 +77,9 @@ public class AppServerSocket
 				return "<server>El número es menor que el número mágico";
 			}else {
 				return "<server>Ha adivinado el número";
+				
 			}
+			
 			
 			
 		}catch(NumberFormatException e) {
