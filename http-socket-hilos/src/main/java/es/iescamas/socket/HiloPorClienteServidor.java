@@ -16,6 +16,8 @@ import java.util.Date;
  * Sirve HTML básico y un favicon desde src/main/resources/favicon.ico
  */
 public class HiloPorClienteServidor implements Runnable {
+	
+	private final long startTime = System.currentTimeMillis();
 
     /** Puerto donde escucha el servidor. */
     protected int serverPort = 9001;
@@ -101,6 +103,17 @@ public class HiloPorClienteServidor implements Runnable {
             String fecha = new SimpleDateFormat("dd/MM/yy HH:mm:ss").format(new Date(time));
             
             
+            
+            //modificacion1(calculo de hora uptime
+            
+         
+            long uptimeMillis = System.currentTimeMillis() - startTime;
+            long seconds = (uptimeMillis / 1000) % 60;
+            long minutes = (uptimeMillis / (1000 * 60)) % 60;
+            String uptimeFormat = String.format("%d min, %d seg", minutes, seconds);
+            String horaInicio = new SimpleDateFormat("HH:mm:ss").format(new Date(startTime));
+            
+            
             //modificacion nombre 
             
             String mensajeSaludo = "Servidor OK"; 
@@ -129,6 +142,14 @@ public class HiloPorClienteServidor implements Runnable {
                     + "<p>Cliente IP: " + clientIp + "</p>"
                     + "<p>Cliente puerto: " + clientPort + "</p>"
                     + "<p>Remote: " + remote + "</p>"
+                   
+                	+ "    <p><span class='info-tag'>Ruta actual:</span> <code>" + path + "</code></p>"
+                	+ "    <div class='stats'>"
+                	+ "      <p><b>⚙️ Datos del Servidor:</b></p>"
+                	+ "      <p>Puerto Local: " + serversocket.getLocalPort() + "</p>"
+                	+ "      <p>Hora Inicio: " + horaInicio + "</p>"
+                	+ "      <p>Uptime: " + uptimeFormat + "</p>"
+                	+ "    </div>"
                     + "</body></html>";
 
             byte[] bodyBytes = body.getBytes(StandardCharsets.UTF_8);
