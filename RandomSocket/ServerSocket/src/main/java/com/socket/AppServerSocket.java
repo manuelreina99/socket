@@ -49,6 +49,7 @@ public class AppServerSocket
     			//de la comprobación
     			salida.println(datoEnv);
     		}
+    		client.close();
     		
     		
     	}catch(IOException e) {
